@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bulgaristan Fiyat Karşılaştırma</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <h1>Bulgaristan Fiyat Karşılaştırma</h1>
+  <form id="searchForm" autocomplete="off">
+    <input id="q" type="search" placeholder="Ör: chivas regal 12 yo 1 lt" required minlength="2" autofocus>
+    <button type="submit" id="btnSearch">Ara</button>
+    <button type="button" id="btnRefresh" title="Önbelleği atlayıp tüm siteleri yeniden sorgula">Yenile</button>
+    <button type="button" id="btnLibrary" title="İnternete çıkmadan, daha önce bulunan ürünler arasında ara">Kütüphanede ara</button>
+  </form>
+  <div id="storeToggles" class="toggles"></div>
+</header>
+
+<main>
+  <section id="controls" class="controls hidden">
+    <label><input type="checkbox" id="optVolume" checked> Sadece aranan hacim (<span id="volLabel"></span>)</label>
+    <label><input type="checkbox" id="optCard" checked> Kart fiyatlarını dahil et</label>
+    <label><input type="checkbox" id="optMulti" checked> Çoklu alım indirimlerini dahil et</label>
+    <label>Sırala:
+      <select id="optSort">
+        <option value="eff">Ucuzdan pahalıya (en iyi fiyat)</option>
+        <option value="liter">Litre fiyatına göre</option>
+        <option value="price">Normal fiyata göre</option>
+      </select>
+    </label>
+  </section>
+
+  <section id="statusBar" class="status"></section>
+  <section id="summary" class="summary hidden"></section>
+
+  <table id="results" class="hidden">
+    <thead>
+      <tr>
+        <th>#</th><th>Mağaza</th><th>Ürün</th>
+        <th class="num">Normal fiyat</th><th class="num">Kart fiyatı</th>
+        <th>Çoklu alım</th><th class="num">En iyi fiyat</th><th class="num">€ / litre</th><th></th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+  <p id="empty" class="empty hidden">Eşleşen ürün bulunamadı.</p>
+
+  <section id="help" class="help">
+    <h2>Nasıl kullanılır?</h2>
+    <ul>
+      <li>Ürün adını yazın: <code>chivas regal 12 yo 1 lt</code>, <code>jack daniels 0.7</code>, <code>coca cola 2л</code>, <code>viski</code>.
+          Latin veya Kiril harfleriyle yazabilirsiniz.</li>
+      <li>Hacim (<code>1 lt</code>, <code>0.7</code>, <code>700 ml</code>) ve yaş (<code>12 yo</code>) otomatik algılanır.</li>
+      <li>Sonuçlar ucuzdan pahalıya sıralanır. <span class="tag green">En ucuz yeşil</span>, <span class="tag red">en pahalı kırmızı</span>.
+          Bir satıra tıklayınca ürünün sayfası yeni sekmede açılır.</li>
+      <li><b>En iyi fiyat</b> sütunu kart fiyatını (VM Club, Lidl Plus, Kaufland Card, Billa Card) ve çoklu alım indirimlerini
+          (Metro "2 adet / 3 adet", Kaufland "1+1") hesaba katar. Bunları üstteki kutularla kapatabilirsiniz.</li>
+      <li>Aramalar önbelleğe alınır: aynı arama birkaç saat içinde anında gelir. <b>Yenile</b> siteleri yeniden sorgular.
+          <b>Kütüphanede ara</b> internete çıkmadan şimdiye kadar görülen tüm ürünlerde arar.</li>
+      <li>Kaufland ve Billa'nın online mağazası yoktur: sadece güncel broşür/kampanya ürünleri görünür.</li>
+    </ul>
+  </section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="modal-box"><button class="close" id="modalClose">×</button><div id="modalBody"></div></div></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
